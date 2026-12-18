@@ -52,7 +52,7 @@ everything runs in the browser. no backend, authentication or api keys are requi
 ## development
 
 ```sh
-npm ci
+npm ci 
 npm test
 npm run build
 npm run preview
