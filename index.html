@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lightcone • Signal Simulator</title>
+  </head>
+  <body>
+    <header>
+      <b
+        ><svg
+          width="38"
+          height="38"
+          viewBox="0 0 40 40"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <circle cx="20" cy="20" r="4" fill="currentColor" />
+          <path
+            d="M14 13Q6 20 14 27M26 13Q34 20 26 27M10 9Q-2 20 10 31M30 9Q42 20 30 31M6 5Q-9 20 6 35M34 5Q49 20 34 35"
+          /></svg
+        >LIGHTCONE</b
+      >
+      <nav>
+        <button id="sim" class="on"><i data-lucide="orbit"></i>Simulator</button
+        ><button id="mail">
+          <i data-lucide="inbox"></i>Mailbox <small id="count">0</small></button
+        ><button id="lab">
+          <i data-lucide="flask-conical"></i>Experiments
+        </button>
+      </nav>
+      <div class="tools">
+        <button id="sound" title="Sound off">
+          <i data-lucide="volume-x"></i></button
+        ><button id="info" title="Methodology">
+          <i data-lucide="circle-help"></i></button
+        ><button id="full" title="Expand viewport">
+          <i data-lucide="maximize"></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <canvas id="stars"></canvas><canvas id="gl"></canvas
+      ><canvas id="hud"></canvas>
+      <div class="top">
+        <span
+          ><em></em> <strong id="live">REAL TIME</strong>
+          <time id="utc"></time></span
+        ><span class="hint">SIMULATION ONLY · NO RADIO EMISSION</span>
+      </div>
+      <section id="left">
+        <h2>
+          <i data-lucide="radio-tower"></i>Transmission<button
+            id="hideL"
+            title="Collapse transmission"
+          >
+            −
+          </button>
+        </h2>
+        <article>
+          <label>Origin<select id="origin"></select></label>
+          <div class="divider">
+            <button id="swap" title="Swap endpoints">
+              <i data-lucide="arrow-down-up"></i>
+            </button>
+          </div>
+          <label>Destination<select id="dest"></select></label>
+          <label
+            >Message <span id="length">0 / 280</span
+            ><textarea
+              id="msg"
+              maxlength="280"
+              placeholder="Type your message…"
+            ></textarea>
+          </label>
+          <label
+            >Frequency<select id="freq">
+              <option>S-band · 2.4 GHz</option>
+              <option>X-band · 8.4 GHz</option>
+              <option>Optical · 532 nm</option>
+            </select></label
+          >
+          <label class="check"
+            ><input type="checkbox" id="echo" />Return signal</label
+          ><label class="check"
+            ><input type="checkbox" id="lock" />Future self capsule</label
+          >
+          <div id="estimate"></div>
+          <button id="send"><i data-lucide="send"></i>Transmit</button>
+        </article>
+      </section>
+      <section id="right">
+        <h2>
+          <i data-lucide="activity"></i>Telemetry<button
+            id="hideR"
+            title="Collapse telemetry"
+          >
+            −
+          </button>
+        </h2>
+        <article>
+          <div id="status"></div>
+          <div id="range"></div>
+          <div id="stats"></div>
+          <div id="signal"></div>
+          <details>
+            <summary>Flight data</summary>
+            <div id="more"></div>
+          </details>
+        </article>
+      </section>
+      <div id="views">
+        <button id="beam" class="on" title="Directed signal">
+          <i data-lucide="move-up-right"></i>Signal</button
+        ><button id="wave" title="Wavefront">
+          <i data-lucide="waves"></i>Wavefront</button
+        ><button id="solar" title="Solar system">
+          <i data-lucide="orbit"></i>System</button
+        ><button id="diagram" title="Space-time">
+          <i data-lucide="chart-no-axes-combined"></i>Space-time
+        </button>
+      </div>
+      <div id="camera">
+        <button id="plus" title="Zoom in">+</button
+        ><button id="minus" title="Zoom out">−</button
+        ><button id="home" title="Fit route">
+          <i data-lucide="focus"></i>
+        </button>
+      </div>
+    </main>
+    <footer>
+      <div>
+        <button id="reset" title="Reset playback">
+          <i data-lucide="rotate-ccw"></i></button
+        ><button id="play" title="Pause"></button
+        ><button id="jump" title="Jump to arrival">
+          <i data-lucide="skip-forward"></i></button
+        ><select id="speed" aria-label="Playback speed"></select>
+      </div>
+      <input
+        id="scrub"
+        aria-label="Timeline"
+        type="range"
+        min="0"
+        max="10000"
+        value="0"
+      />
+      <div>
+        <button id="now">Now</button
+        ><button id="date" title="Set UTC date">
+          <i data-lucide="calendar-clock"></i></button
+        ><button id="track" title="Follow signal">
+          <i data-lucide="crosshair"></i></button
+        ><button id="paths" class="on" title="Orbit paths">
+          <i data-lucide="orbit"></i></button
+        ><button id="grid" title="Grid"><i data-lucide="grid-3x3"></i></button
+        ><button id="labels" class="on" title="Labels">
+          <i data-lucide="tags"></i>
+        </button>
+      </div>
+    </footer>
+    <dialog>
+      <h2>
+        <span id="title"></span><button id="close" title="Close">×</button>
+      </h2>
+      <article id="content"></article>
+    </dialog>
+    <output hidden></output>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
