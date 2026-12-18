@@ -1,22 +1,67 @@
-# LIGHTCONE
+# lightcone
 
-A local astronomical messaging simulator. No real transmissions, account, database server or API key. Use Node 22.12+ or Node 24.
+a browser-based space communication simulator that lets you send messages between celestial bodies and observe how long they take to travel at the speed of light.
+
+built with typescript, three.js, webgl and astronomy engine.
+
+## running locally
+
+requires node.js 22.12+ or 24.
 
 ```sh
 npm install
 npm run dev
 ```
 
-Open the address printed by Vite. For a reproducible build use npm ci, npm test, npm run build and npm run preview. The included dist/ is ready to serve over HTTP. Opening index.html via file:// will not load modules.
+## features
 
-## First flight
+- real-time and accelerated simulation
+- planetary positions and orbital calculations
+- one-way and round-trip communication delays
+- signal tracking and expanding wavefronts
+- interactive space-time diagrams
+- interstellar and intergalactic destinations
+- personal time capsules
+- local message storage
+- built-in developer terminal
 
-1. Leave Earth and Moon selected, enter a message, enable Return signal and press Transmit. Watch the two legs in real time.
-2. Select Mars, send again, choose 100× and try Wavefront. Drag to rotate or scroll to zoom. The crosshair follows the pulse. Space-time shows both possible legs. Jump pauses at the next reception. Reset pauses at emission. Now restores the device clock.
-3. In Experiments, reframe for Proxima Centauri. Choose Now and Future self capsule. A year per second previews the journey. The mailbox stays sealed until the device date reaches the return date.
-4. Use the calendar for UTC departures. Before launch the slider previews up to one day from now. After launch it spans the selected trip. The console estimates a new departure while telemetry tracks the last sent flight. The frequency is educational metadata only.
-5. Press backtick and type help for the terminal. On narrow screens tap either bottom panel to expand it.
+## how it works
 
-Data is local to the exact browser profile and origin, including port. Exports are plain JSON, including sealed text. Back up before changing hosts or clearing browser data. Import validates and recomputes flights, skipping existing IDs. Browser storage can be evicted. An offline production cache installs after a successful online visit where service workers are available. Reload once online before relying on it.
+the speed of light in a vacuum is exactly 299,792.458 km/s.
 
-Read PHYSICS.md for assumptions, ARCHITECTURE.md for a code tour, DEPLOYMENT.md for Cloudflare Pages, ATTRIBUTION.md for sources and CONTRIBUTING.md for tests.
+since planets move while a signal is travelling, the simulator calculates the predicted position of the destination at the time of arrival. the return journey is calculated independently.
+
+for distant stars and galaxies, approximate catalogue distances are used.
+
+## controls
+
+- drag to rotate the view
+- scroll to zoom
+- use the timeline to move through a transmission
+- select the crosshair to follow a signal
+- press the backtick key to open the terminal and type `help`
+
+## storage
+
+messages are stored locally using indexeddb. you can export and import them as json.
+
+time capsules follow your device's clock, regardless of the simulation speed. they aren't encrypted or tamper-proof.
+
+everything runs in the browser. no backend, authentication or api keys are required.
+
+## development
+
+```sh
+npm ci
+npm test
+npm run build
+npm run preview
+```
+
+## documentation
+
+- [physics](PHYSICS.md)
+- [architecture](ARCHITECTURE.md)
+- [deployment](DEPLOYMENT.md)
+- [sources and credits](ATTRIBUTION.md)
+- [contributing](CONTRIBUTING.md)
